@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Connect India: government and private jobs, companies and application tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top">Job Connect India</a>
+    <nav aria-label="Main">
+      <a href="#jobs">Jobs</a><a href="#companies">Companies</a><a href="#careers">Careers</a>
+      <a href="#exams">Govt exams</a><a href="#tracker">My applications</a>
+    </nav>
+    <div class="acct">
+      <span id="who" hidden></span>
+      <a href="/admin" id="adminlink" hidden>Admin</a>
+      <button id="authbtn" class="btn small">Log in</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <h1>Find government and private jobs, and keep track of every application</h1>
+    <form id="searchform" class="searchbar" role="search">
+      <label class="sr" for="q">Search jobs, companies or cities</label>
+      <input id="q" type="search" placeholder="Search by job title, company or city" autocomplete="off">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <p class="sample" id="samplenote">The listings here are sample data for demonstration, and apply links open each employer's official site. Always confirm details in the official notification before applying.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <main>
+    <section id="jobs">
+      <h2>Jobs</h2>
+      <div class="filters" id="filters">
+        <label>Sector
+          <select id="f-sector"><option value="all">All</option><option>Government</option><option>PSU</option><option>Private</option><option>Startup</option></select>
+        </label>
+        <label>Category <select id="f-category"><option value="all">All</option></select></label>
+        <label>State <select id="f-state"><option value="all">All</option></select></label>
+        <label>Job type <select id="f-type"><option value="all">All</option></select></label>
+        <label>Work mode <select id="f-mode"><option value="all">All</option></select></label>
+        <label>Sort by
+          <select id="f-sort"><option value="new">Newest</option><option value="close">Closing soon</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="f-open" checked> Hide closed jobs</label>
+      </div>
+      <p class="count" id="jobcount" aria-live="polite"></p>
+      <div class="grid" id="jobgrid"></div>
+    </section>
+
+    <section id="companies">
+      <h2>Companies and employers</h2>
+      <div class="tabs" id="ctabs" role="group" aria-label="Employer type">
+        <button data-t="all" class="on">All</button><button data-t="Government">Government</button>
+        <button data-t="PSU">PSU</button><button data-t="Private">Private</button><button data-t="Startup">Startup</button>
+      </div>
+      <div class="grid" id="cogrid"></div>
+    </section>
+
+    <section id="careers">
+      <h2>Career opportunities</h2>
+      <p class="lead">Established paths and emerging fields where new roles are opening up in India.</p>
+      <div class="tabs" id="ktabs" role="group" aria-label="Market outlook">
+        <button data-o="all" class="on">All</button><button data-o="Established">Established</button><button data-o="Emerging">Emerging</button>
+      </div>
+      <div class="grid" id="cagrid"></div>
+    </section>
+
+    <section id="exams">
+      <h2>Government recruitment exams</h2>
+      <p class="lead">The main national exams that lead to government, bank and defence jobs. Dates and rules change every cycle, so use the official site.</p>
+      <div class="grid" id="exgrid"></div>
+      <h3>Official portals</h3>
+      <ul class="portals">
+        <li><a href="https://www.ncs.gov.in" target="_blank" rel="noopener noreferrer">National Career Service</a></li>
+        <li><a href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer">UPSC</a></li>
+        <li><a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer">Staff Selection Commission</a></li>
+        <li><a href="https://www.ibps.in" target="_blank" rel="noopener noreferrer">IBPS</a></li>
+        <li><a href="https://www.apprenticeshipindia.gov.in" target="_blank" rel="noopener noreferrer">Apprenticeship India</a></li>
+      </ul>
+    </section>
+
+    <section id="tracker">
+      <h2>My applications</h2>
+      <div id="trackerbody"></div>
+    </section>
+  </main>
+
+  <footer class="foot">Job Connect India. Sample data for demonstration. Verify every vacancy on the employer's official site.</footer>
+
+  <dialog id="codlg" aria-labelledby="codlgtitle"></dialog>
+
+  <dialog id="authdlg" aria-labelledby="authtitle">
+    <div class="dlghead"><h3 id="authtitle">Log in</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+    <div class="tabs" id="authtabs"><button data-m="login" class="on">Log in</button><button data-m="register">Create account</button></div>
+    <form id="authform" class="form">
+      <label id="namerow" hidden>Full name <input name="name" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <p class="err" id="autherr" role="alert"></p>
+      <button class="btn" type="submit" id="authsubmit">Log in</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

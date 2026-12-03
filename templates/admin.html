@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard | Job Connect India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Job Connect India</a>
+    <nav><a href="/">View site</a><button id="logout" class="linkbtn" hidden>Log out</button></nav>
+  </header>
+  <main>
+    <h2>Admin dashboard</h2>
+    <section id="login" hidden>
+      <p id="disabled" class="note" hidden>Admin is disabled. Start the container with <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> set.</p>
+      <form id="loginform" class="form">
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="btn">Log in</button>
+        <p class="err" id="loginerr" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="dash" hidden>
+      <div class="stats" id="counts"></div>
+      <p class="count" id="statusline"></p>
+      <div class="tabs" id="kinds" role="group" aria-label="Content type"></div>
+      <h3 id="kindtitle"></h3>
+      <div class="toolbar"><button id="addnew" class="btn">Add new</button></div>
+      <div class="tablewrap"><table id="table"></table></div>
+      <form id="editform" class="form editor" hidden>
+        <h3 id="formtitle"></h3>
+        <div id="fields" class="form"></div>
+        <p class="err" id="formerr" role="alert"></p>
+        <div><button type="submit" class="btn">Save</button><button type="button" id="cancel" class="btn ghost">Cancel</button></div>
+      </form>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>
