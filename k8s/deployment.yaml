@@ -1,0 +1,29 @@
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "job-india-connect"
+  namespace: "jobs"
+  labels:
+    app: "backend"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "backend"
+  template:
+    metadata:
+      labels:
+        app: "backend"
+    spec:
+      containers:
+        - name: "job-india-connect"
+          image: 850995567794.dkr.ecr.us-west-2.amazonaws.com/ganesh-k8sproject
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
