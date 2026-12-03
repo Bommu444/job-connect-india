@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: "job-india-connect"
-          image: 850995567794.dkr.ecr.us-west-2.amazonaws.com/ganesh-k8sproject
+          image: "850995567794.dkr.ecr.us-west-2.amazonaws.com/ganesh-k8sproject:IMAGE_TAG"
           ports:
             - containerPort: 8000
           resources:
