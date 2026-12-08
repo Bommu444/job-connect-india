@@ -4,7 +4,8 @@ kind: Service
 metadata:
   name: job-connect-india
   namespace: jobs
-
+  labels:
+    app: "job-connect-india"
 spec:
   type: ClusterIP
 
