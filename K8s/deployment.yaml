@@ -4,16 +4,16 @@ metadata:
   name: "job-connect-india"
   namespace: "jobs"
   labels:
-    app: "backend"
+    app: "job-connect-india"
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: "backend"
+      app: "job-connect-india"
   template:
     metadata:
       labels:
-        app: "backend"
+        app: "job-connect-india"
     spec:
       containers:
         - name: "job-connect-india"
