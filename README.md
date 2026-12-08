@@ -1,6 +1,7 @@
 # job-connect-india
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  build an application Job Connect India where I can see all government and private Job list, company information, career opportunities and application tracking. 
 =======
 build an application Job Connect India where I can see all government and private Job list, company information, career opportunities and application tracking.
@@ -8,3 +9,6 @@ build an application Job Connect India where I can see all government and privat
 =======
 build an application Job Connect India where I can see all government and private Job list, company information, career opportunities and application tracking.
 >>>>>>> fe5ca2c46d08e4c46792ca7716db0fd90974b32a
+=======
+build an application Job Connect India where I can see all government and private Job list, company information, career opportunities and application tracking.
+>>>>>>> b51e2a6cc72bc19efc5d1709dff9765375452723
